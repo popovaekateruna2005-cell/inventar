@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<h1>Главная</h1>
+<div class="stats">
+    <div>Техники: <b>{{ total }}</b></div>
+    <div>Категорий: <b>{{ cats }}</b></div>
+    <div>Комнат: <b>{{ rooms }}</b></div>
+</div>
+<a href="/appliances" class="btn">Перейти к технике</a>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Техника{% endblock %}
+{% block content %}
+<h1>Техника</h1>
+
+<form method="post" action="/appliances/add">
+    <input name="name" placeholder="Название" required>
+    <input name="brand" placeholder="Бренд">
+    <input name="model" placeholder="Модель">
+    <input name="price" type="number" placeholder="Цена">
+    <select name="status">
+        <option>В работе</option><option>На ремонте</option>
+        <option>Сломана</option><option>Продана</option>
+    </select>
+    <select name="category_id">
+        {% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+    </select>
+    <select name="room_id">
+        {% for r in rooms %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}
+    </select>
+    <button>Добавить</button>
+</form>
+
+<table>
+<tr><th>Название</th><th>Бренд</th><th>Цена</th><th>Статус</th><th>Категория</th><th>Комната</th><th></th></tr>
+{% for a in items %}
+<tr>
+    <td>{{ a.name }}</td>
+    <td>{{ a.brand or '' }}</td>
+    <td>{{ a.price or '' }}</td>
+    <td>{{ a.status }}</td>
+    <td>{{ a.category.name if a.category else '' }}</td>
+    <td>{{ a.room.name if a.room else '' }}</td>
+    <td><a href="/appliances/delete/{{ a.id }}">x</a></td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Комнаты{% endblock %}
+{% block content %}
+<h1>Комнаты</h1>
+<form method="post">
+    <input name="name" placeholder="Название" required>
+    <button>Добавить</button>
+</form>
+<ul>
+{% for r in items %}
+    <li>{{ r.name }} — {{ r.appliances|length }} шт. <a href="/rooms/delete/{{ r.id }}">x</a></li>
+{% endfor %}
+</ul>
+{% endblock %}
